@@ -1,0 +1,23 @@
+<div class="container">
+  <h1>Welcome to OmniWiki</h1>
+  <p class="subtitle">The free encyclopedia that anyone can edit</p>
+
+  <div *ngIf="loading" class="loading">Loading articles...</div>
+
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="!loading && articles.length === 0" class="no-articles">
+    <p>No articles yet. Be the first to create one!</p>
+    <a routerLink="/article/new" class="btn-primary">Create Article</a>
+  </div>
+
+  <div *ngIf="!loading && articles.length > 0" class="articles-list">
+    <h2>Articles</h2>
+    <ul>
+      <li *ngFor="let article of articles">
+        <a [routerLink]="['/article', article.id]">{{ article.title }}</a>
+        <span class="meta">by {{ article.author }} • {{ article.updatedAt | date:'short' }}</span>
+      </li>
+    </ul>
+  </div>
+</div>

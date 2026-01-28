@@ -1,0 +1,32 @@
+<div class="container">
+  <h1>Search OmniWiki</h1>
+
+  <form (ngSubmit)="search()" class="search-form">
+    <input
+      type="text"
+      [(ngModel)]="query"
+      name="query"
+      placeholder="Search for articles..."
+      class="search-input"
+    >
+    <button type="submit" class="btn-search">Search</button>
+  </form>
+
+  <div *ngIf="loading" class="loading">Searching...</div>
+
+  <div *ngIf="searched && !loading" class="results">
+    <p class="results-count">Found {{ results.length }} result(s) for "{{ query }}"</p>
+
+    <div *ngIf="results.length === 0" class="no-results">
+      <p>No articles found matching your search.</p>
+    </div>
+
+    <ul *ngIf="results.length > 0" class="results-list">
+      <li *ngFor="let article of results">
+        <a [routerLink]="['/article', article.id]">{{ article.title }}</a>
+        <span class="meta">by {{ article.author }} • {{ article.updatedAt | date:'short' }}</span>
+        <p class="snippet">{{ article.content.substring(0, 200) }}...</p>
+      </li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<div class="container">
+  <div *ngIf="loading" class="loading">Loading article...</div>
+
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="article && !loading" class="article">
+    <h1>{{ article.title }}</h1>
+
+    <div class="article-meta">
+      <span>By {{ article.author }}</span>
+      <span>Last updated: {{ article.updatedAt | date:'medium' }}</span>
+    </div>
+
+    <div class="article-actions" *ngIf="canEdit">
+      <a [routerLink]="['/article', article.id, 'edit']" class="btn-edit">Edit</a>
+      <button (click)="deleteArticle()" class="btn-delete">Delete</button>
+    </div>
+
+    <div class="article-content" [innerHTML]="renderedContent"></div>
+
+    <div class="back-link">
+      <a routerLink="/">← Back to articles</a>
+    </div>
+  </div>
+</div>

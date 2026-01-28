@@ -1,0 +1,37 @@
+Project - A simple website using angular and node, similar to wikipedia
+
+1. Install Dependencies
+Backend:
+    cd backend
+    npm install
+
+Frontend:
+    cd frontend
+    npm install
+
+2. Run the Application
+    Start Backend (Terminal 1):
+        cd backend
+        npm run dev
+        Server runs on http://localhost:3000
+
+    Start Frontend (Terminal 2):
+        cd frontend
+        ng serve
+        App available at http://localhost:4200
+
+
+3. Try it Out!
+    1. Open http://localhost:4200
+    2. Browse the 3 sample articles
+    3. Register an account
+    4. Create your first article using Markdown
+    5. Try the search feature
+
+Project Structure
+    Check the README.md for complete documentation including:
+        Full project structure
+        API endpoints
+        Markdown syntax guide
+        Build instructions
+        The application is ready to use! All the code is properly organized and follows Angular and Node.js best practices.
